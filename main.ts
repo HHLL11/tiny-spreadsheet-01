@@ -1,3 +1,78 @@
 import{mkdirSync as mk,readdirSync as rd,readFileSync as rf,writeFileSync as wf}from'node:fs'
-import{brotliDecompressSync as z}from'node:zlib'
-eval(z(Buffer.from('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','base64')).toString())
+const e=s=>({e:s}),D0=e('#DIV/0!'),VA=e('#VALUE!'),RF=e('#REF!'),NM=e('#NAME?'),NA=e('#N/A'),NU=e('#NUM!'),CI=e('#CIRC!'),TR='TRUE',FA='FALSE',
+q=v=>!!v?.e,tn=v=>v===+v,ts=v=>v===v+'',tb=v=>v===!0||v===!1,th=x=>{throw x},
+N=v=>q(v)?th(v):tn(v)?v:tb(v)?v?1:0:v===null?0:(m=>m?+m[1]/(m[4]?100:1):th(VA))(/^([+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?)\s*(%)?$/i.exec(v.trim())),
+T=v=>q(v)?th(v):ts(v)?v:v===null?'':tb(v)?v?TR:FA:+v.toPrecision(15)+'',
+B=v=>q(v)?th(v):tb(v)?v:tn(v)?v!==0:v===null?false:(u=>/^(true|false)$/.test(u)?u=='true':th(VA))(v.toLowerCase()),
+I=v=>Math.trunc(N(v)),C=v=>tn(v)?0:ts(v)?1:2,
+M=(a,b)=>{if(a===null)a=[0,'',false][C(b)];if(b===null)b=[0,'',false][C(a)];const x=C(a),y=C(b);return x-y||(x==1?(a.toLowerCase()<b.toLowerCase()?-1:a.toLowerCase()>b.toLowerCase()?1:0):a-b)},
+DU=Date.UTC,EP=DU(1899,11,30),PR={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5},
+A=(f,g2,o)=>{const a=N(f()),b=N(g2());const x=o=='+'?a+b:o=='-'?a-b:o=='*'?a*b:o=='/'?b===0?th(D0):a/b:a===0?b===0?th(NU):b<0?th(D0):0:a**b;return isFinite(x)?x:NU},
+K=(f,g2,o)=>{const a=f();if(q(a))th(a);const b=g2();if(q(b))th(b);const c=M(a,b);return o=='='?!c:o=='<>'?!!c:(o[0]=='<'?c:-c)<0||o[1]=='='&&!c},
+U=(f,d)=>{const r=N(f())/d;return isFinite(r)?r||0:NU},
+R=(a,b,c,d)=>({r:[a,b,c,d]}),RR=/^\$?([A-Za-z])\$?([1-9]\d*)$/,NM2=['th(NM)',null],
+W=text=>{
+const cs=new Map(),fs=new Map(),ord=[],memo=new Map(),ed=new Map(),cyc=new Set(),
+g=(c,r)=>{const k=c*1000+r;if(cyc.has(k))return CI;const mv=memo.get(k);if(mv!==undefined)return mv;const f=fs.get(k);if(!f)return cs.get(k)??null;memo.set(k,CI);try{memo.set(k,f())}catch(x){if(!ts(x?.e))th(x);memo.set(k,x)}return memo.get(k)},
+cells=t=>{const o=[];for(let r=t[1];r<=t[3];r++)for(let c=t[0];c<=t[2];c++)o.push(g(c,r));return o},
+lk=(v,list,tp)=>{const cv=C(v);let f=-1,i=-1;for(const x of list){i++;if(x===null||q(x)||C(x)!==cv)continue;const c=M(x,v);if(!tp){if(!c)return i}else if(c>0)break;else f=i}return f},
+gv=t=>{const v=t();if(q(v))th(v);if(v===null)th(NA);return v},
+sb=s=>s<61||s>2958465,
+each=(a,fc,fv=fc)=>{for(const t of a){const v=t();if(v?.r){for(const x of cells(v.r))fc(x)}else fv(v)}},
+SF=(a,m)=>{const vs=[];each(a,v=>{if(q(v))th(v);if(tn(v))vs.push(v)},v=>vs.push(N(v)));if(m>1)return vs.length?m==2?Math.min(...vs):Math.max(...vs):0;let s=0;for(const y of vs){s+=y;if(!isFinite(s))th(NU)}return m?vs.length?s/vs.length:D0:s},
+LR=(a,l)=>{const s=T(a[0]()),n=a[1]?I(a[1]()):1;if(n<0)th(VA);return l?s.slice(0,n):s.slice(-n||s.length)},
+YM=(t,i)=>{const s=Math.floor(N(t()));if(sb(s))th(NU);const d=new Date(EP+s*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()][i]},
+tb2=t=>{const v=t();if(!v?.r)th(VA);return v.r},
+F=(i,...a)=>{
+if(i<4)return SF(a,i)
+if(i==4){let c=0;for(const t of a){let v;try{v=t()}catch{continue}if(v?.r){for(const x of cells(v.r))if(tn(x))c++}else if(tn(v)||tb(v)||ts(v))try{N(v);c++}catch{}}return c}
+if(i==5){let s='';each(a,v=>s+=T(v));return s}
+if(i==6)return B(a[0]())?a[1]():a[2]?a[2]():false
+if(i==7){const v=gv(a[0]),[c1,r1,c2,r2]=tb2(a[1]),col=I(a[2]()),ap=a[3]?B(a[3]()):true;if(col<1)th(VA);if(col>c2-c1+1)th(RF);const j=lk(v,cells([c1,r1,c1,r2]),ap?1:0);if(j<0)th(NA);return g(c1+col-1,r1+j)}
+if(i==8){const[c1,r1,c2,r2]=tb2(a[0]),h=r2-r1+1,w=c2-c1+1,n1=I(a[1]()),hw=h===1&&w>1,row=a[2]||!hw?n1:1,col=a[2]?I(a[2]()):hw?n1:1;if(row<1||col<1)th(VA);if(row>h||col>w)th(RF);return g(c1+col-1,r1+row-1)}
+if(i==9){const v=gv(a[0]),t=tb2(a[1]),tp=a[2]?I(a[2]()):1;if(t[3]>t[1]&&t[2]>t[0])th(NA);const j=lk(v,cells(t),tp);if(j<0)th(NA);return j+1}
+if(i<12)return LR(a,i==10)
+if(i==12)return T(a[0]()).length
+if(i==13){const[y,m,d]=a.map(t=>I(t()));if(y<1900||y>9999)th(NU);const s=(DU(y,m-1,d)-EP)/864e5;if(sb(s))th(NU);return s}
+return YM(a[0],i-14)
+},
+P=src=>{
+const tk=[],re=/\s*(?:("[^"]*")|(\d+\.?\d*|\.\d+)|([\w$]+)|(<[=>]?|>=?|.))/g,refs=[]
+let m,p=0,o;while(m=re.exec(src)){const g3=m[1]?1:m[2]?2:m[3]?3:4;tk.push([' snwo'[g3],g3==1?m[1].slice(1,-1):m[g3]])}
+const pk=()=>tk[p]||['o',''],io=v=>pk()[0]=='o'&&pk()[1]==v,
+ex=min=>{let l,rf3,t=pk()
+if(t[0]=='o'&&'+-'.includes(t[1])){p++;const x=ex(6)[0];l=t[1]=='-'?`U(()=>${x},-1)`:`(${x})`;rf3=null}
+else{[l,rf3]=pr();while(io('%')){p++;l=`U(()=>${l},100)`;rf3=null}}
+while((t=pk())[0]=='o'&&PR[o=t[1]]>=min){p++;const op=o,r=ex(PR[op]+1)[0];l=op=='&'?`T(${l})+T(${r})`:`${PR[op]==1?'K':'A'}(()=>${l},()=>${r},'${op}')`;rf3=null}
+return[l,rf3]},
+pr=()=>{const t=tk[p++]||['o','']
+if(t[0]=='n')return[+t[1],null]
+if(t[0]=='s')return[`'${t[1]}'`,null]
+if(t[1]=='('){const x=ex(0);p++;return x}
+if(t[0]=='w'){
+const u=t[1].toUpperCase(),fi='SUM AVERAGE MIN MAX COUNT CONCAT IF VLOOKUP INDEX MATCH LEFT RIGHT LEN DATE YEAR MONTH DAY'.split(' ').indexOf(u)
+if(io('(')){p++;const a=[];while(!io(')')){a.push(ex(0));if(io(','))p++}p++
+if(fi<0)return NM2
+const ta=fi==8?0:1,args=a.map(([code,rf3],j)=>fi>6&&fi<10&&j==ta?rf3?`()=>R(${rf3})`:'()=>0':fi==6||fi>9?`()=>${code}`:rf3?`()=>R(${rf3})`:`()=>${code}`)
+return[`F(${fi},${args.join(',')})`,null]}
+const mm=RR.exec(t[1])
+if(mm){const c=mm[1].charCodeAt(0)%32,r=+mm[2]
+if(io(':')){p++;const m2=RR.exec(tk[p++][1]),c2=m2[1].charCodeAt(0)%32,r2=+m2[2],rf3=`${c<c2?c:c2},${r<r2?r:r2},${c<c2?c2:c},${r<r2?r2:r}`;refs.push(rf3.split(',').map(Number));return['th(VA)',rf3]}
+refs.push([c,r,c,r]);return[`g(${c},${r})`,`${c},${r},${c},${r}`]}
+return[u==TR?'true':u==FA?'false':'th(NM)',null]
+}
+return NM2
+}
+return[eval(`()=>${ex(0)[0]}`),refs]
+},
+fmt=v=>q(v)?v.e:tb(v)?v?TR:FA:ts(v)?JSON.stringify(v):v===null?'0':v+''
+for(const line of text.split('\n'))if(line){const[ref,ct]=line.split('\t'),c=ref.charCodeAt(0)%32,r=+ref.slice(1),k=c*1000+r
+if(ct[0]=='='){const[fn,refs]=P(ct.slice(1));fs.set(k,fn);ed.set(k,refs);ord.push([ref,c,r])}
+else cs.set(k,ct[0]=="'"?ct.slice(1):ct==TR||ct==FA?ct==TR:/^-?\d+(\.\d+)?$/.test(ct)?+ct:ct)}
+const succ=(k,f)=>ed.get(k).some(([a,b,c,d])=>{for(let r=b;r<=d;r++)for(let cc=a;cc<=c;cc++)if(fs.has(cc*1000+r)&&f(cc*1000+r))return 1}),
+reach=(a,b,s)=>a===b||succ(a,kk=>!s.has(kk)&&(s.add(kk),reach(kk,b,s)))
+for(const k of fs.keys())if(succ(k,kk=>reach(kk,k,new Set())))cyc.add(k)
+return ord.map(([ref,c,r])=>`${ref}\t${fmt(g(c,r))}\n`).join('')
+},
+IN=process.env.A||'/input',OU=process.env.B||'/output'
+for(const id of rd(IN)){const d=`${OU}/${id}`;mk(d,{recursive:true});wf(d+'/values.txt',W(rf(`${IN}/${id}/workbook.txt`,'utf8')))}
